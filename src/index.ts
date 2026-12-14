@@ -13,7 +13,9 @@ export {
   type CommandName,
   type CommandResult,
   type CommandResultMap,
+  type LoginSourceInfo,
   type Snapshot,
+  type SourcePresetInput,
   type ThirdPartySourceInput,
 } from "./commands.js";
 

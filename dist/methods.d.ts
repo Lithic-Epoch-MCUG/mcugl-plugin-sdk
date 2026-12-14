@@ -1,5 +1,5 @@
 /**
- * Convenience wrappers for the 72 kernel methods.
+ * Convenience wrappers for the kernel methods.
  *
  * `kernel.call(...)` remains the single implementation path: these functions do
  * nothing but forward to it, so behavior, validation and error shapes cannot
@@ -30,6 +30,10 @@ export declare const readCape: (kernel: Kernel, args?: CommandArgs<"read_cape">)
 export declare const exportSkin: (kernel: Kernel, args: CommandArgs<"export_skin">) => Promise<string>;
 export declare const setOfflineSkin: (kernel: Kernel, args: CommandArgs<"set_offline_skin">) => Promise<import("./generated.js").AvatarInfo>;
 export declare const startThirdPartyLogin: (kernel: Kernel, args: CommandArgs<"start_third_party_login">) => Promise<import("./generated.js").LoginSessionInfo>;
+export declare const listLoginSources: (kernel: Kernel) => Promise<import("./commands.js").LoginSourceInfo[]>;
+export declare const addLoginSource: (kernel: Kernel, args: CommandArgs<"add_login_source">) => Promise<import("./commands.js").LoginSourceInfo>;
+export declare const updateLoginSource: (kernel: Kernel, args: CommandArgs<"update_login_source">) => Promise<import("./commands.js").LoginSourceInfo>;
+export declare const removeLoginSource: (kernel: Kernel, args: CommandArgs<"remove_login_source">) => Promise<import("./generated.js").SavedInfo>;
 export declare const startLogin: (kernel: Kernel, args: CommandArgs<"start_login">) => Promise<import("./generated.js").LoginSessionInfo>;
 export declare const getLoginSession: (kernel: Kernel, args: CommandArgs<"get_login_session">) => Promise<import("./generated.js").LoginSessionInfo>;
 export declare const selectLoginProfile: (kernel: Kernel, args: CommandArgs<"select_login_profile">) => Promise<import("./generated.js").LoginSessionInfo>;
@@ -116,6 +120,10 @@ export declare const METHOD_NAMES: {
     readonly export_skin: "exportSkin";
     readonly start_login: "startLogin";
     readonly start_third_party_login: "startThirdPartyLogin";
+    readonly list_login_sources: "listLoginSources";
+    readonly add_login_source: "addLoginSource";
+    readonly update_login_source: "updateLoginSource";
+    readonly remove_login_source: "removeLoginSource";
     readonly get_login_session: "getLoginSession";
     readonly select_login_profile: "selectLoginProfile";
     readonly cancel_login: "cancelLogin";
@@ -197,6 +205,10 @@ export declare const METHOD_FUNCTIONS: {
     readonly export_skin: (kernel: Kernel, args: CommandArgs<"export_skin">) => Promise<string>;
     readonly start_login: (kernel: Kernel, args: CommandArgs<"start_login">) => Promise<import("./generated.js").LoginSessionInfo>;
     readonly start_third_party_login: (kernel: Kernel, args: CommandArgs<"start_third_party_login">) => Promise<import("./generated.js").LoginSessionInfo>;
+    readonly list_login_sources: (kernel: Kernel) => Promise<import("./commands.js").LoginSourceInfo[]>;
+    readonly add_login_source: (kernel: Kernel, args: CommandArgs<"add_login_source">) => Promise<import("./commands.js").LoginSourceInfo>;
+    readonly update_login_source: (kernel: Kernel, args: CommandArgs<"update_login_source">) => Promise<import("./commands.js").LoginSourceInfo>;
+    readonly remove_login_source: (kernel: Kernel, args: CommandArgs<"remove_login_source">) => Promise<import("./generated.js").SavedInfo>;
     readonly get_login_session: (kernel: Kernel, args: CommandArgs<"get_login_session">) => Promise<import("./generated.js").LoginSessionInfo>;
     readonly select_login_profile: (kernel: Kernel, args: CommandArgs<"select_login_profile">) => Promise<import("./generated.js").LoginSessionInfo>;
     readonly cancel_login: (kernel: Kernel, args: CommandArgs<"cancel_login">) => Promise<import("./generated.js").LoginSessionInfo>;

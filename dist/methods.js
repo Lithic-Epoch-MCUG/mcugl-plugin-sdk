@@ -13,6 +13,10 @@ export const readCape = (kernel, args) => kernel.call("read_cape", args);
 export const exportSkin = (kernel, args) => kernel.call("export_skin", args);
 export const setOfflineSkin = (kernel, args) => kernel.call("set_offline_skin", args);
 export const startThirdPartyLogin = (kernel, args) => kernel.call("start_third_party_login", args);
+export const listLoginSources = (kernel) => kernel.call("list_login_sources");
+export const addLoginSource = (kernel, args) => kernel.call("add_login_source", args);
+export const updateLoginSource = (kernel, args) => kernel.call("update_login_source", args);
+export const removeLoginSource = (kernel, args) => kernel.call("remove_login_source", args);
 export const startLogin = (kernel, args) => kernel.call("start_login", args);
 export const getLoginSession = (kernel, args) => kernel.call("get_login_session", args);
 export const selectLoginProfile = (kernel, args) => kernel.call("select_login_profile", args);
@@ -108,6 +112,10 @@ export const METHOD_NAMES = {
     export_skin: "exportSkin",
     start_login: "startLogin",
     start_third_party_login: "startThirdPartyLogin",
+    list_login_sources: "listLoginSources",
+    add_login_source: "addLoginSource",
+    update_login_source: "updateLoginSource",
+    remove_login_source: "removeLoginSource",
     get_login_session: "getLoginSession",
     select_login_profile: "selectLoginProfile",
     cancel_login: "cancelLogin",
@@ -189,6 +197,10 @@ export const METHOD_FUNCTIONS = {
     export_skin: exportSkin,
     start_login: startLogin,
     start_third_party_login: startThirdPartyLogin,
+    list_login_sources: listLoginSources,
+    add_login_source: addLoginSource,
+    update_login_source: updateLoginSource,
+    remove_login_source: removeLoginSource,
     get_login_session: getLoginSession,
     select_login_profile: selectLoginProfile,
     cancel_login: cancelLogin,

@@ -1,5 +1,5 @@
 /**
- * Convenience wrappers for the 72 kernel methods.
+ * Convenience wrappers for the kernel methods.
  *
  * `kernel.call(...)` remains the single implementation path: these functions do
  * nothing but forward to it, so behavior, validation and error shapes cannot
@@ -58,6 +58,17 @@ export const setOfflineSkin = (kernel: Kernel, args: CommandArgs<"set_offline_sk
 
 export const startThirdPartyLogin = (kernel: Kernel, args: CommandArgs<"start_third_party_login">) =>
   kernel.call("start_third_party_login", args);
+
+export const listLoginSources = (kernel: Kernel) => kernel.call("list_login_sources");
+
+export const addLoginSource = (kernel: Kernel, args: CommandArgs<"add_login_source">) =>
+  kernel.call("add_login_source", args);
+
+export const updateLoginSource = (kernel: Kernel, args: CommandArgs<"update_login_source">) =>
+  kernel.call("update_login_source", args);
+
+export const removeLoginSource = (kernel: Kernel, args: CommandArgs<"remove_login_source">) =>
+  kernel.call("remove_login_source", args);
 
 export const startLogin = (kernel: Kernel, args: CommandArgs<"start_login">) =>
   kernel.call("start_login", args);
@@ -279,6 +290,10 @@ export const METHOD_NAMES = {
   export_skin: "exportSkin",
   start_login: "startLogin",
   start_third_party_login: "startThirdPartyLogin",
+  list_login_sources: "listLoginSources",
+  add_login_source: "addLoginSource",
+  update_login_source: "updateLoginSource",
+  remove_login_source: "removeLoginSource",
   get_login_session: "getLoginSession",
   select_login_profile: "selectLoginProfile",
   cancel_login: "cancelLogin",
@@ -361,6 +376,10 @@ export const METHOD_FUNCTIONS = {
   export_skin: exportSkin,
   start_login: startLogin,
   start_third_party_login: startThirdPartyLogin,
+  list_login_sources: listLoginSources,
+  add_login_source: addLoginSource,
+  update_login_source: updateLoginSource,
+  remove_login_source: removeLoginSource,
   get_login_session: getLoginSession,
   select_login_profile: selectLoginProfile,
   cancel_login: cancelLogin,

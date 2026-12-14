@@ -104,14 +104,21 @@ export interface ContentDetailInfo {
   projectUrl: string;
 }
 
-export interface ThirdPartySourceInput {
-  name: string;
-  apiUrl: string;
-  authType: "yggdrasil" | "oauth";
+export interface SourcePresetInput {
   clientId?: string;
   scope?: string;
   deviceCodePath?: string;
   tokenPath?: string;
+}
+
+export interface ThirdPartySourceInput extends SourcePresetInput {
+  name: string;
+  apiUrl: string;
+  authType: "yggdrasil" | "oauth";
+}
+
+export interface LoginSourceInfo extends ThirdPartySourceInput {
+  id: string;
 }
 
 export interface CommandArgsMap {
@@ -133,6 +140,10 @@ export interface CommandArgsMap {
   read_cape: { accountId?: string; refresh?: boolean };
   export_skin: { path: string; dataUrl: string };
   start_third_party_login: { source: ThirdPartySourceInput; account?: string; password?: string };
+  list_login_sources: undefined;
+  add_login_source: { name: string; apiUrl: string; authType: LoginSourceInfo["authType"]; preset?: SourcePresetInput };
+  update_login_source: { id: string; name?: string; apiUrl?: string; preset?: SourcePresetInput };
+  remove_login_source: { id: string };
   start_login: { provider: string; account?: string; password?: string };
   add_offline_account: { player: string };
   select_account: { accountId: string };
@@ -243,6 +254,10 @@ export interface CommandResultMap {
   export_skin: string;
   start_login: LoginSessionInfo;
   start_third_party_login: LoginSessionInfo;
+  list_login_sources: LoginSourceInfo[];
+  add_login_source: LoginSourceInfo;
+  update_login_source: LoginSourceInfo;
+  remove_login_source: SavedInfo;
   add_offline_account: SavedInfo;
   select_account: SavedInfo;
   forget_account: SavedInfo;
@@ -332,6 +347,10 @@ export const KERNEL_METHODS = [
   "export_skin",
   "start_login",
   "start_third_party_login",
+  "list_login_sources",
+  "add_login_source",
+  "update_login_source",
+  "remove_login_source",
   "get_login_session",
   "select_login_profile",
   "cancel_login",
