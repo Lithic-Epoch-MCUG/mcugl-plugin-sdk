@@ -45,4 +45,24 @@ export type {
   KernelRuntimeInfo,
 } from "./manifest.js";
 
+export {
+  LiquidGlassSurface,
+  createLiquidGlassSurface,
+  isLiquidGlassAvailable,
+  isWebGpuAvailable,
+  liquidGlassRuntime,
+  loadLiquidGlassEngine,
+  renderBackgroundToBitmap,
+  type LiquidGlassAddOptions,
+  type LiquidGlassAppearance,
+  type LiquidGlassBackgroundSource,
+  type LiquidGlassMaterial,
+  type LiquidGlassMorphOptions,
+  type LiquidGlassRect,
+  type LiquidGlassRuntimeInfo,
+  type LiquidGlassSurfaceOptions,
+  type LiquidGlassWasmModule,
+  type RawLiquidGlassInstance,
+} from "./liquidGlass.js";
+
 export * from "./methods.js";

@@ -1,6 +1,6 @@
 {
   "name": "@mcugl/frontpack-sdk",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Typed client for the MCUGL Launcher kernel (mcugl.kernel/v1).",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,10 +29,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ecmon-mc/mcugl-buildtool.git"
+    "url": "git+https://github.com/Lithic-Epoch-MCUG/mcugl-frontpack-sdk.git"
   },
-  "homepage": "https://github.com/Ecmon-mc/mcugl-buildtool/tree/sdk#readme",
+  "homepage": "https://github.com/Lithic-Epoch-MCUG/mcugl-frontpack-sdk#readme",
   "bugs": {
-    "url": "https://github.com/Ecmon-mc/mcugl-buildtool/issues"
+    "url": "https://github.com/Lithic-Epoch-MCUG/mcugl-frontpack-sdk/issues"
   }
 }

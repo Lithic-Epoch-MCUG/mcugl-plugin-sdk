@@ -88,6 +88,39 @@ launcher's own `src/api/invoke.ts`; it does not inject `__TAURI_INTERNALS__`.
 A generated frontend therefore needs its own transport (or the launcher's demo
 build) if it wants to run outside the desktop shell.
 
+## Liquid Glass (`liquid-rust` WebGPU runtime)
+
+MCUGL Launcher bundles a GPU-accelerated `liquid-rust` WebGPU/WASM runtime and
+serves it over `mcugl-host://liquid-glass/`. Both the official UI and third-party
+frontpacks can drive it directly without bundling Rust or WASM:
+
+```ts
+import {
+  createLiquidGlassSurface,
+  isLiquidGlassAvailable,
+  renderBackgroundToBitmap,
+} from "@mcugl/frontpack-sdk";
+
+if (isLiquidGlassAvailable()) {
+  const bitmap = await renderBackgroundToBitmap(
+    { kind: "image", url: wallpaperUrl },
+    canvas.width,
+    canvas.height,
+  );
+  const surface = await createLiquidGlassSurface({ canvas, background: bitmap });
+  const bar = surface.addContainer(14, 0);
+  const pill = surface.add({
+    x: 24,
+    y: 12,
+    width: 320,
+    height: 40,
+    radius: -1,
+    material: "clear-bar",
+    container: bar,
+  });
+}
+```
+
 ## Build
 
 ```bash

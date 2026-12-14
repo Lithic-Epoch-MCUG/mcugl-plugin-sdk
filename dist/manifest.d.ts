@@ -1,3 +1,4 @@
+import type { LiquidGlassRuntimeInfo } from "./liquidGlass.js";
 /**
  * Kernel contract types that are not generated from `schemas/`:
  * the manifest returned by `kernel_manifest`, the runtime info injected into
@@ -37,6 +38,8 @@ export interface KernelManifest {
     capabilities: Record<string, boolean>;
     limits: KernelLimits;
     frontend: FrontendInfo | null;
+    /** Host-provided `liquid-rust` WebGPU runtime descriptor, when available. */
+    liquidGlass?: LiquidGlassRuntimeInfo | null;
 }
 /** One installed frontend package (host management API). */
 export interface FrontendSummary {

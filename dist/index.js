@@ -6,4 +6,5 @@
  */
 export { ALL_COMMANDS, HOST_COMMANDS, KERNEL_METHODS, } from "./commands.js";
 export { KernelError, createKernel, kernelAvailable, kernelRuntime, kernelTransport, toKernelError, } from "./client.js";
+export { LiquidGlassSurface, createLiquidGlassSurface, isLiquidGlassAvailable, isWebGpuAvailable, liquidGlassRuntime, loadLiquidGlassEngine, renderBackgroundToBitmap, } from "./liquidGlass.js";
 export * from "./methods.js";
