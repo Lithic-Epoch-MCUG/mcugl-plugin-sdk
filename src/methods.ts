@@ -56,6 +56,9 @@ export const exportSkin = (kernel: Kernel, args: CommandArgs<"export_skin">) =>
 export const setOfflineSkin = (kernel: Kernel, args: CommandArgs<"set_offline_skin">) =>
   kernel.call("set_offline_skin", args);
 
+export const startThirdPartyLogin = (kernel: Kernel, args: CommandArgs<"start_third_party_login">) =>
+  kernel.call("start_third_party_login", args);
+
 export const startLogin = (kernel: Kernel, args: CommandArgs<"start_login">) =>
   kernel.call("start_login", args);
 
@@ -275,6 +278,7 @@ export const METHOD_NAMES = {
   read_cape: "readCape",
   export_skin: "exportSkin",
   start_login: "startLogin",
+  start_third_party_login: "startThirdPartyLogin",
   get_login_session: "getLoginSession",
   select_login_profile: "selectLoginProfile",
   cancel_login: "cancelLogin",
@@ -356,6 +360,7 @@ export const METHOD_FUNCTIONS = {
   read_cape: readCape,
   export_skin: exportSkin,
   start_login: startLogin,
+  start_third_party_login: startThirdPartyLogin,
   get_login_session: getLoginSession,
   select_login_profile: selectLoginProfile,
   cancel_login: cancelLogin,

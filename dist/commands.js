@@ -18,6 +18,7 @@ export const KERNEL_METHODS = [
     "read_cape",
     "export_skin",
     "start_login",
+    "start_third_party_login",
     "get_login_session",
     "select_login_profile",
     "cancel_login",

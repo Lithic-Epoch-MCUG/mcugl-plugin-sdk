@@ -29,6 +29,7 @@ export declare const readAvatar: (kernel: Kernel, args?: CommandArgs<"read_avata
 export declare const readCape: (kernel: Kernel, args?: CommandArgs<"read_cape">) => Promise<string | null>;
 export declare const exportSkin: (kernel: Kernel, args: CommandArgs<"export_skin">) => Promise<string>;
 export declare const setOfflineSkin: (kernel: Kernel, args: CommandArgs<"set_offline_skin">) => Promise<import("./generated.js").AvatarInfo>;
+export declare const startThirdPartyLogin: (kernel: Kernel, args: CommandArgs<"start_third_party_login">) => Promise<import("./generated.js").LoginSessionInfo>;
 export declare const startLogin: (kernel: Kernel, args: CommandArgs<"start_login">) => Promise<import("./generated.js").LoginSessionInfo>;
 export declare const getLoginSession: (kernel: Kernel, args: CommandArgs<"get_login_session">) => Promise<import("./generated.js").LoginSessionInfo>;
 export declare const selectLoginProfile: (kernel: Kernel, args: CommandArgs<"select_login_profile">) => Promise<import("./generated.js").LoginSessionInfo>;
@@ -114,6 +115,7 @@ export declare const METHOD_NAMES: {
     readonly read_cape: "readCape";
     readonly export_skin: "exportSkin";
     readonly start_login: "startLogin";
+    readonly start_third_party_login: "startThirdPartyLogin";
     readonly get_login_session: "getLoginSession";
     readonly select_login_profile: "selectLoginProfile";
     readonly cancel_login: "cancelLogin";
@@ -194,6 +196,7 @@ export declare const METHOD_FUNCTIONS: {
     readonly read_cape: (kernel: Kernel, args?: CommandArgs<"read_cape">) => Promise<string | null>;
     readonly export_skin: (kernel: Kernel, args: CommandArgs<"export_skin">) => Promise<string>;
     readonly start_login: (kernel: Kernel, args: CommandArgs<"start_login">) => Promise<import("./generated.js").LoginSessionInfo>;
+    readonly start_third_party_login: (kernel: Kernel, args: CommandArgs<"start_third_party_login">) => Promise<import("./generated.js").LoginSessionInfo>;
     readonly get_login_session: (kernel: Kernel, args: CommandArgs<"get_login_session">) => Promise<import("./generated.js").LoginSessionInfo>;
     readonly select_login_profile: (kernel: Kernel, args: CommandArgs<"select_login_profile">) => Promise<import("./generated.js").LoginSessionInfo>;
     readonly cancel_login: (kernel: Kernel, args: CommandArgs<"cancel_login">) => Promise<import("./generated.js").LoginSessionInfo>;

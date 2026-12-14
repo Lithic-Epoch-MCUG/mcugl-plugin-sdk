@@ -14,6 +14,7 @@ export {
   type CommandResult,
   type CommandResultMap,
   type Snapshot,
+  type ThirdPartySourceInput,
 } from "./commands.js";
 
 export {

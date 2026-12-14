@@ -104,6 +104,16 @@ export interface ContentDetailInfo {
   projectUrl: string;
 }
 
+export interface ThirdPartySourceInput {
+  name: string;
+  apiUrl: string;
+  authType: "yggdrasil" | "oauth";
+  clientId?: string;
+  scope?: string;
+  deviceCodePath?: string;
+  tokenPath?: string;
+}
+
 export interface CommandArgsMap {
   get_overview: undefined;
   get_settings: undefined;
@@ -122,6 +132,7 @@ export interface CommandArgsMap {
   read_avatar: { accountId?: string; refresh?: boolean };
   read_cape: { accountId?: string; refresh?: boolean };
   export_skin: { path: string; dataUrl: string };
+  start_third_party_login: { source: ThirdPartySourceInput; account?: string; password?: string };
   start_login: { provider: string; account?: string; password?: string };
   add_offline_account: { player: string };
   select_account: { accountId: string };
@@ -231,6 +242,7 @@ export interface CommandResultMap {
   read_cape: string | null;
   export_skin: string;
   start_login: LoginSessionInfo;
+  start_third_party_login: LoginSessionInfo;
   add_offline_account: SavedInfo;
   select_account: SavedInfo;
   forget_account: SavedInfo;
@@ -319,6 +331,7 @@ export const KERNEL_METHODS = [
   "read_cape",
   "export_skin",
   "start_login",
+  "start_third_party_login",
   "get_login_session",
   "select_login_profile",
   "cancel_login",

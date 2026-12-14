@@ -12,6 +12,7 @@ export const readAvatar = (kernel, args) => kernel.call("read_avatar", args);
 export const readCape = (kernel, args) => kernel.call("read_cape", args);
 export const exportSkin = (kernel, args) => kernel.call("export_skin", args);
 export const setOfflineSkin = (kernel, args) => kernel.call("set_offline_skin", args);
+export const startThirdPartyLogin = (kernel, args) => kernel.call("start_third_party_login", args);
 export const startLogin = (kernel, args) => kernel.call("start_login", args);
 export const getLoginSession = (kernel, args) => kernel.call("get_login_session", args);
 export const selectLoginProfile = (kernel, args) => kernel.call("select_login_profile", args);
@@ -106,6 +107,7 @@ export const METHOD_NAMES = {
     read_cape: "readCape",
     export_skin: "exportSkin",
     start_login: "startLogin",
+    start_third_party_login: "startThirdPartyLogin",
     get_login_session: "getLoginSession",
     select_login_profile: "selectLoginProfile",
     cancel_login: "cancelLogin",
@@ -186,6 +188,7 @@ export const METHOD_FUNCTIONS = {
     read_cape: readCape,
     export_skin: exportSkin,
     start_login: startLogin,
+    start_third_party_login: startThirdPartyLogin,
     get_login_session: getLoginSession,
     select_login_profile: selectLoginProfile,
     cancel_login: cancelLogin,
