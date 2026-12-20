@@ -87,5 +87,10 @@ export const HOST_COMMANDS = [
     "remove_frontend",
     "reload_frontend",
     "read_frontend_icon",
+    "list_plugins",
+    "read_plugin_icon",
+    "install_plugin",
+    "set_plugin_enabled",
+    "remove_plugin",
 ];
 export const ALL_COMMANDS = [...KERNEL_METHODS, ...HOST_COMMANDS];

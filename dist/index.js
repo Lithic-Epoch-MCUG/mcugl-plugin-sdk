@@ -1,5 +1,5 @@
 /**
- * @mcugl/frontpack-sdk — typed client for the MCUGL Launcher kernel.
+ * @mcugl/plugin-sdk — typed client for the MCUGL Launcher kernel.
  *
  * Compatible with `mcugl.kernel/v1`: snake_case command names, camelCase
  * arguments, `ApiError`, `SavedInfo` and resource snapshots are unchanged.
