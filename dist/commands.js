@@ -92,5 +92,6 @@ export const HOST_COMMANDS = [
     "install_plugin",
     "set_plugin_enabled",
     "remove_plugin",
+    "get_active_plugin_contributions",
 ];
 export const ALL_COMMANDS = [...KERNEL_METHODS, ...HOST_COMMANDS];
