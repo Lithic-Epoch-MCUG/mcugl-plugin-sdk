@@ -131,8 +131,17 @@ export interface ActivePluginLoginSource {
     apiUrl: string;
     authType: "yggdrasil" | "oauth" | string;
 }
+export interface ActivePluginExtension {
+    pluginId: string;
+    pluginName: string;
+    version: string;
+    entry: string;
+    moduleUrl: string;
+    permissions: string[];
+}
 export interface ActivePluginContributions {
     locales: ActivePluginLocale[];
     themes: ActivePluginTheme[];
     loginSources: ActivePluginLoginSource[];
+    extensions: ActivePluginExtension[];
 }
