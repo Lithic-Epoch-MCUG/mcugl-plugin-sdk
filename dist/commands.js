@@ -1,4 +1,4 @@
-/** The 72 methods advertised by `mcugl.kernel/v1`, in registration order. */
+/** The 79 methods advertised by `mcugl.kernel/v1`, in registration order. */
 export const KERNEL_METHODS = [
     "get_overview",
     "get_settings",
@@ -45,6 +45,7 @@ export const KERNEL_METHODS = [
     "pick_file",
     "pick_folder",
     "pick_save",
+    "list_instance_saves",
     "list_save_backups",
     "backup_saves",
     "restore_save",

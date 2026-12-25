@@ -68,6 +68,7 @@ export const confirmPack = (kernel, args) => kernel.call("confirm_pack", args);
 export const previewUninstall = (kernel, args) => kernel.call("preview_uninstall", args);
 export const applyUninstall = (kernel, args) => kernel.call("apply_uninstall", args);
 // --- Saves / system ---------------------------------------------------------
+export const listInstanceSaves = (kernel, args) => kernel.call("list_instance_saves", args);
 export const listSaveBackups = (kernel) => kernel.call("list_save_backups");
 export const backupSaves = (kernel) => kernel.call("backup_saves");
 export const restoreSave = (kernel, args) => kernel.call("restore_save", args);
@@ -139,6 +140,7 @@ export const METHOD_NAMES = {
     pick_file: "pickFile",
     pick_folder: "pickFolder",
     pick_save: "pickSave",
+    list_instance_saves: "listInstanceSaves",
     list_save_backups: "listSaveBackups",
     backup_saves: "backupSaves",
     restore_save: "restoreSave",
@@ -225,6 +227,7 @@ export const METHOD_FUNCTIONS = {
     pick_file: pickFile,
     pick_folder: pickFolder,
     pick_save: pickSave,
+    list_instance_saves: listInstanceSaves,
     list_save_backups: listSaveBackups,
     backup_saves: backupSaves,
     restore_save: restoreSave,

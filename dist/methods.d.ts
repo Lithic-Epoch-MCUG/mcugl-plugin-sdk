@@ -78,6 +78,7 @@ export declare const previewPack: (kernel: Kernel, args: CommandArgs<"preview_pa
 export declare const confirmPack: (kernel: Kernel, args: CommandArgs<"confirm_pack">) => Promise<import("./generated.js").SavedInfo>;
 export declare const previewUninstall: (kernel: Kernel, args: CommandArgs<"preview_uninstall">) => Promise<import("./generated.js").UninstallPreviewInfo>;
 export declare const applyUninstall: (kernel: Kernel, args: CommandArgs<"apply_uninstall">) => Promise<import("./generated.js").SavedInfo>;
+export declare const listInstanceSaves: (kernel: Kernel, args: CommandArgs<"list_instance_saves">) => Promise<import("./generated.js").InstanceSaveInfo[]>;
 export declare const listSaveBackups: (kernel: Kernel) => Promise<import("./generated.js").SaveBackupInfo[]>;
 export declare const backupSaves: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
 export declare const restoreSave: (kernel: Kernel, args: CommandArgs<"restore_save">) => Promise<import("./generated.js").SavedInfo>;
@@ -147,6 +148,7 @@ export declare const METHOD_NAMES: {
     readonly pick_file: "pickFile";
     readonly pick_folder: "pickFolder";
     readonly pick_save: "pickSave";
+    readonly list_instance_saves: "listInstanceSaves";
     readonly list_save_backups: "listSaveBackups";
     readonly backup_saves: "backupSaves";
     readonly restore_save: "restoreSave";
@@ -233,6 +235,7 @@ export declare const METHOD_FUNCTIONS: {
     readonly pick_file: (kernel: Kernel, args?: CommandArgs<"pick_file">) => Promise<string | null>;
     readonly pick_folder: (kernel: Kernel, args?: CommandArgs<"pick_folder">) => Promise<string | null>;
     readonly pick_save: (kernel: Kernel, args?: CommandArgs<"pick_save">) => Promise<string | null>;
+    readonly list_instance_saves: (kernel: Kernel, args: CommandArgs<"list_instance_saves">) => Promise<import("./generated.js").InstanceSaveInfo[]>;
     readonly list_save_backups: (kernel: Kernel) => Promise<import("./generated.js").SaveBackupInfo[]>;
     readonly backup_saves: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
     readonly restore_save: (kernel: Kernel, args: CommandArgs<"restore_save">) => Promise<import("./generated.js").SavedInfo>;
