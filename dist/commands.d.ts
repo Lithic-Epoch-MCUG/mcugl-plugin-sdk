@@ -1,12 +1,12 @@
 /**
- * The 72 kernel methods plus the host management commands, with their
+ * The 78 kernel methods plus the host management commands, with their
  * argument and result types.
  *
  * Invoke names stay snake_case and arguments stay camelCase: that is exactly
  * what the launcher already accepts, so the SDK adds types without changing
  * the wire contract.
  */
-import type { AccountInfo, AppSettingsPatch, AvatarInfo, CommunityData, ContentSearchResult, ContentUpdatePreviewInfo, ContentUpdatesInfo, DataSourceSet, FavoriteInfo, GameSessionInfo, InstanceCatalogInfo, JavaInfo, KeyResultInfo, LauncherOverview, LaunchAcceptedInfo, LaunchOptionsInfo, LaunchSettings, LoaderListInfo, LoginSessionInfo, ModInfo, PackPreviewInfo, RecommendationInfo, ResourceVersionsInfo, SaveBackupInfo, SavedInfo, SavedServerInfo, ServerPingInfo, SettingsInfo, SystemInfoInfo, TaskInfo, TestResultInfo, UninstallPreviewInfo, VanillaVersionInfo } from "./generated.js";
+import type { AccountInfo, AppSettingsPatch, AvatarInfo, CommunityData, ContentSearchResult, ContentUpdatePreviewInfo, ContentUpdatesInfo, DataSourceSet, DependencyReportInfo, FavoriteInfo, GameSessionInfo, InstanceCatalogInfo, JavaInfo, KeyResultInfo, LauncherOverview, LaunchAcceptedInfo, LaunchOptionsInfo, LaunchSettings, LoaderListInfo, LoginSessionInfo, ModInfo, PackPreviewInfo, RecommendationInfo, ResourceVersionsInfo, SaveBackupInfo, SavedInfo, SavedServerInfo, ServerPingInfo, SettingsInfo, SystemInfoInfo, TaskInfo, TestResultInfo, UninstallPreviewInfo, VanillaVersionInfo } from "./generated.js";
 import type { ActivePluginContributions, FrontendList, FrontendSummary, KernelManifest, PluginList, PluginSummary } from "./manifest.js";
 /** Resource snapshots keep epoch/revision; only the payload is command-specific. */
 export interface Snapshot<T> {
@@ -84,6 +84,9 @@ export interface CommandArgsMap {
     list_instances: undefined;
     list_all_instances: undefined;
     list_instance_mods: {
+        instanceId: string;
+    };
+    analyze_instance_dependencies: {
         instanceId: string;
     };
     list_servers: undefined;
@@ -387,6 +390,7 @@ export interface CommandResultMap {
     list_instances: Snapshot<InstanceCatalogInfo>;
     list_all_instances: InstanceCatalogInfo;
     list_instance_mods: Snapshot<ModInfo[]>;
+    analyze_instance_dependencies: DependencyReportInfo;
     list_servers: Snapshot<SavedServerInfo[]>;
     list_bookmarks: Snapshot<FavoriteInfo[]>;
     select_instance: SavedInfo;
@@ -476,7 +480,7 @@ export type CommandName = keyof CommandArgsMap;
 export type CommandArgs<C extends CommandName> = CommandArgsMap[C];
 export type CommandResult<C extends CommandName> = CommandResultMap[C];
 /** The 72 methods advertised by `mcugl.kernel/v1`, in registration order. */
-export declare const KERNEL_METHODS: readonly ["get_overview", "get_settings", "list_accounts", "list_instances", "list_all_instances", "list_instance_mods", "list_servers", "list_bookmarks", "select_instance", "launch_game", "launch_to_server", "save_server", "delete_server", "ping_server", "read_avatar", "read_cape", "export_skin", "start_login", "start_third_party_login", "list_login_sources", "add_login_source", "update_login_source", "remove_login_source", "get_login_session", "select_login_profile", "cancel_login", "add_offline_account", "select_account", "forget_account", "set_offline_skin", "save_settings", "remove_game_root", "scan_java", "save_custom_sources", "use_data_sources", "test_data_source", "reset_window", "open_folder", "read_log", "get_system_info", "verify_key", "pick_file", "pick_folder", "pick_save", "list_save_backups", "backup_saves", "restore_save", "list_tasks", "task_action", "list_game_sessions", "stop_game", "search_content", "get_content_detail", "list_content_versions", "queue_content_version", "toggle_bookmark", "list_vanilla_versions", "list_vanilla_themes", "install_vanilla", "list_loaders", "install_loader", "preview_pack", "confirm_pack", "preview_uninstall", "apply_uninstall", "clone_instance", "export_instance", "check_updates", "preview_updates", "apply_updates", "toggle_mod", "delete_mod", "read_launch_options", "save_launch_options", "get_community", "refresh_community", "save_recommendations"];
+export declare const KERNEL_METHODS: readonly ["get_overview", "get_settings", "list_accounts", "list_instances", "list_all_instances", "list_instance_mods", "analyze_instance_dependencies", "list_servers", "list_bookmarks", "select_instance", "launch_game", "launch_to_server", "save_server", "delete_server", "ping_server", "read_avatar", "read_cape", "export_skin", "start_login", "start_third_party_login", "list_login_sources", "add_login_source", "update_login_source", "remove_login_source", "get_login_session", "select_login_profile", "cancel_login", "add_offline_account", "select_account", "forget_account", "set_offline_skin", "save_settings", "remove_game_root", "scan_java", "save_custom_sources", "use_data_sources", "test_data_source", "reset_window", "open_folder", "read_log", "get_system_info", "verify_key", "pick_file", "pick_folder", "pick_save", "list_save_backups", "backup_saves", "restore_save", "list_tasks", "task_action", "list_game_sessions", "stop_game", "search_content", "get_content_detail", "list_content_versions", "queue_content_version", "toggle_bookmark", "list_vanilla_versions", "list_vanilla_themes", "install_vanilla", "list_loaders", "install_loader", "preview_pack", "confirm_pack", "preview_uninstall", "apply_uninstall", "clone_instance", "export_instance", "check_updates", "preview_updates", "apply_updates", "toggle_mod", "delete_mod", "read_launch_options", "save_launch_options", "get_community", "refresh_community", "save_recommendations"];
 /** Host management commands, outside the kernel method table. */
 export declare const HOST_COMMANDS: readonly ["kernel_manifest", "list_frontends", "install_frontend", "use_frontend", "remove_frontend", "reload_frontend", "read_frontend_icon", "list_plugins", "read_plugin_icon", "install_plugin", "set_plugin_enabled", "remove_plugin", "get_active_plugin_contributions"];
 export declare const ALL_COMMANDS: readonly CommandName[];

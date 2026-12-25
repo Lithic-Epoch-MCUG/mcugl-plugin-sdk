@@ -6,6 +6,7 @@ export const KERNEL_METHODS = [
     "list_instances",
     "list_all_instances",
     "list_instance_mods",
+    "analyze_instance_dependencies",
     "list_servers",
     "list_bookmarks",
     "select_instance",

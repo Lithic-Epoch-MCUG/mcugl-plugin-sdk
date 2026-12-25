@@ -25,6 +25,7 @@ export const cancelLogin = (kernel, args) => kernel.call("cancel_login", args);
 export const listInstances = (kernel) => kernel.call("list_instances");
 export const listAllInstances = (kernel) => kernel.call("list_all_instances");
 export const listInstanceMods = (kernel, args) => kernel.call("list_instance_mods", args);
+export const analyzeInstanceDependencies = (kernel, args) => kernel.call("analyze_instance_dependencies", args);
 export const selectInstance = (kernel, args) => kernel.call("select_instance", args);
 export const cloneInstance = (kernel, args) => kernel.call("clone_instance", args);
 export const exportInstance = (kernel, args) => kernel.call("export_instance", args);
@@ -99,6 +100,7 @@ export const METHOD_NAMES = {
     list_instances: "listInstances",
     list_all_instances: "listAllInstances",
     list_instance_mods: "listInstanceMods",
+    analyze_instance_dependencies: "analyzeInstanceDependencies",
     list_servers: "listServers",
     list_bookmarks: "listBookmarks",
     select_instance: "selectInstance",
@@ -184,6 +186,7 @@ export const METHOD_FUNCTIONS = {
     list_instances: listInstances,
     list_all_instances: listAllInstances,
     list_instance_mods: listInstanceMods,
+    analyze_instance_dependencies: analyzeInstanceDependencies,
     list_servers: listServers,
     list_bookmarks: listBookmarks,
     select_instance: selectInstance,

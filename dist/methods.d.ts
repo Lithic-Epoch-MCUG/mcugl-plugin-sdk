@@ -41,6 +41,7 @@ export declare const cancelLogin: (kernel: Kernel, args: CommandArgs<"cancel_log
 export declare const listInstances: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").InstanceCatalogInfo>>;
 export declare const listAllInstances: (kernel: Kernel) => Promise<import("./generated.js").InstanceCatalogInfo>;
 export declare const listInstanceMods: (kernel: Kernel, args: CommandArgs<"list_instance_mods">) => Promise<import("./commands.js").Snapshot<import("./generated.js").ModInfo[]>>;
+export declare const analyzeInstanceDependencies: (kernel: Kernel, args: CommandArgs<"analyze_instance_dependencies">) => Promise<import("./generated.js").DependencyReportInfo>;
 export declare const selectInstance: (kernel: Kernel, args: CommandArgs<"select_instance">) => Promise<import("./generated.js").SavedInfo>;
 export declare const cloneInstance: (kernel: Kernel, args: CommandArgs<"clone_instance">) => Promise<import("./generated.js").SavedInfo>;
 export declare const exportInstance: (kernel: Kernel, args: CommandArgs<"export_instance">) => Promise<import("./generated.js").SavedInfo>;
@@ -107,6 +108,7 @@ export declare const METHOD_NAMES: {
     readonly list_instances: "listInstances";
     readonly list_all_instances: "listAllInstances";
     readonly list_instance_mods: "listInstanceMods";
+    readonly analyze_instance_dependencies: "analyzeInstanceDependencies";
     readonly list_servers: "listServers";
     readonly list_bookmarks: "listBookmarks";
     readonly select_instance: "selectInstance";
@@ -192,6 +194,7 @@ export declare const METHOD_FUNCTIONS: {
     readonly list_instances: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").InstanceCatalogInfo>>;
     readonly list_all_instances: (kernel: Kernel) => Promise<import("./generated.js").InstanceCatalogInfo>;
     readonly list_instance_mods: (kernel: Kernel, args: CommandArgs<"list_instance_mods">) => Promise<import("./commands.js").Snapshot<import("./generated.js").ModInfo[]>>;
+    readonly analyze_instance_dependencies: (kernel: Kernel, args: CommandArgs<"analyze_instance_dependencies">) => Promise<import("./generated.js").DependencyReportInfo>;
     readonly list_servers: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").SavedServerInfo[]>>;
     readonly list_bookmarks: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").FavoriteInfo[]>>;
     readonly select_instance: (kernel: Kernel, args: CommandArgs<"select_instance">) => Promise<import("./generated.js").SavedInfo>;
