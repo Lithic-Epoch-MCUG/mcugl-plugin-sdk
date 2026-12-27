@@ -29,6 +29,8 @@ export const analyzeInstanceDependencies = (kernel, args) => kernel.call("analyz
 export const selectInstance = (kernel, args) => kernel.call("select_instance", args);
 export const cloneInstance = (kernel, args) => kernel.call("clone_instance", args);
 export const exportInstance = (kernel, args) => kernel.call("export_instance", args);
+export const importInstance = (kernel, args) => kernel.call("import_instance", args);
+export const migrateInstance = (kernel, args) => kernel.call("migrate_instance", args);
 // --- Launch -----------------------------------------------------------------
 export const launchGame = (kernel, args) => kernel.call("launch_game", args);
 export const launchToServer = (kernel, args) => kernel.call("launch_to_server", args);
@@ -164,6 +166,8 @@ export const METHOD_NAMES = {
     apply_uninstall: "applyUninstall",
     clone_instance: "cloneInstance",
     export_instance: "exportInstance",
+    import_instance: "importInstance",
+    migrate_instance: "migrateInstance",
     check_updates: "checkUpdates",
     preview_updates: "previewUpdates",
     apply_updates: "applyUpdates",
@@ -251,6 +255,8 @@ export const METHOD_FUNCTIONS = {
     apply_uninstall: applyUninstall,
     clone_instance: cloneInstance,
     export_instance: exportInstance,
+    import_instance: importInstance,
+    migrate_instance: migrateInstance,
     check_updates: checkUpdates,
     preview_updates: previewUpdates,
     apply_updates: applyUpdates,

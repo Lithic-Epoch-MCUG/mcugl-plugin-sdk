@@ -45,6 +45,8 @@ export declare const analyzeInstanceDependencies: (kernel: Kernel, args: Command
 export declare const selectInstance: (kernel: Kernel, args: CommandArgs<"select_instance">) => Promise<import("./generated.js").SavedInfo>;
 export declare const cloneInstance: (kernel: Kernel, args: CommandArgs<"clone_instance">) => Promise<import("./generated.js").SavedInfo>;
 export declare const exportInstance: (kernel: Kernel, args: CommandArgs<"export_instance">) => Promise<import("./generated.js").SavedInfo>;
+export declare const importInstance: (kernel: Kernel, args: CommandArgs<"import_instance">) => Promise<import("./generated.js").SavedInfo>;
+export declare const migrateInstance: (kernel: Kernel, args: CommandArgs<"migrate_instance">) => Promise<import("./generated.js").SavedInfo>;
 export declare const launchGame: (kernel: Kernel, args: CommandArgs<"launch_game">) => Promise<import("./generated.js").LaunchAcceptedInfo>;
 export declare const launchToServer: (kernel: Kernel, args: CommandArgs<"launch_to_server">) => Promise<import("./generated.js").LaunchAcceptedInfo>;
 export declare const openFolder: (kernel: Kernel, args: CommandArgs<"open_folder">) => Promise<import("./generated.js").SavedInfo>;
@@ -172,6 +174,8 @@ export declare const METHOD_NAMES: {
     readonly apply_uninstall: "applyUninstall";
     readonly clone_instance: "cloneInstance";
     readonly export_instance: "exportInstance";
+    readonly import_instance: "importInstance";
+    readonly migrate_instance: "migrateInstance";
     readonly check_updates: "checkUpdates";
     readonly preview_updates: "previewUpdates";
     readonly apply_updates: "applyUpdates";
@@ -259,6 +263,8 @@ export declare const METHOD_FUNCTIONS: {
     readonly apply_uninstall: (kernel: Kernel, args: CommandArgs<"apply_uninstall">) => Promise<import("./generated.js").SavedInfo>;
     readonly clone_instance: (kernel: Kernel, args: CommandArgs<"clone_instance">) => Promise<import("./generated.js").SavedInfo>;
     readonly export_instance: (kernel: Kernel, args: CommandArgs<"export_instance">) => Promise<import("./generated.js").SavedInfo>;
+    readonly import_instance: (kernel: Kernel, args: CommandArgs<"import_instance">) => Promise<import("./generated.js").SavedInfo>;
+    readonly migrate_instance: (kernel: Kernel, args: CommandArgs<"migrate_instance">) => Promise<import("./generated.js").SavedInfo>;
     readonly check_updates: (kernel: Kernel, args: CommandArgs<"check_updates">) => Promise<import("./generated.js").ContentUpdatesInfo>;
     readonly preview_updates: (kernel: Kernel, args: CommandArgs<"preview_updates">) => Promise<import("./generated.js").ContentUpdatePreviewInfo>;
     readonly apply_updates: (kernel: Kernel, args: CommandArgs<"apply_updates">) => Promise<import("./generated.js").SavedInfo>;
