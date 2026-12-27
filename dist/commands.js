@@ -1,4 +1,4 @@
-/** The 81 methods advertised by `mcugl.kernel/v1`, in registration order. */
+/** The 82 methods advertised by `mcugl.kernel/v1`, in registration order. */
 export const KERNEL_METHODS = [
     "get_overview",
     "get_settings",
@@ -71,6 +71,7 @@ export const KERNEL_METHODS = [
     "export_instance",
     "import_instance",
     "migrate_instance",
+    "clean_game_directory",
     "check_updates",
     "preview_updates",
     "apply_updates",

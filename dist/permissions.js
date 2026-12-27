@@ -93,6 +93,7 @@ const WRITE_COMMANDS = new Set([
     "export_instance",
     "import_instance",
     "migrate_instance",
+    "clean_game_directory",
     "apply_updates",
     "toggle_mod",
     "delete_mod",

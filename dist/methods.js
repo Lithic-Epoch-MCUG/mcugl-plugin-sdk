@@ -31,6 +31,7 @@ export const cloneInstance = (kernel, args) => kernel.call("clone_instance", arg
 export const exportInstance = (kernel, args) => kernel.call("export_instance", args);
 export const importInstance = (kernel, args) => kernel.call("import_instance", args);
 export const migrateInstance = (kernel, args) => kernel.call("migrate_instance", args);
+export const cleanGameDirectory = (kernel, args) => kernel.call("clean_game_directory", args);
 // --- Launch -----------------------------------------------------------------
 export const launchGame = (kernel, args) => kernel.call("launch_game", args);
 export const launchToServer = (kernel, args) => kernel.call("launch_to_server", args);
@@ -168,6 +169,7 @@ export const METHOD_NAMES = {
     export_instance: "exportInstance",
     import_instance: "importInstance",
     migrate_instance: "migrateInstance",
+    clean_game_directory: "cleanGameDirectory",
     check_updates: "checkUpdates",
     preview_updates: "previewUpdates",
     apply_updates: "applyUpdates",
@@ -257,6 +259,7 @@ export const METHOD_FUNCTIONS = {
     export_instance: exportInstance,
     import_instance: importInstance,
     migrate_instance: migrateInstance,
+    clean_game_directory: cleanGameDirectory,
     check_updates: checkUpdates,
     preview_updates: previewUpdates,
     apply_updates: applyUpdates,
