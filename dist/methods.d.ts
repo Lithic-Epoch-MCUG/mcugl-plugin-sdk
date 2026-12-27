@@ -28,6 +28,8 @@ export declare const forgetAccount: (kernel: Kernel, args: CommandArgs<"forget_a
 export declare const readAvatar: (kernel: Kernel, args?: CommandArgs<"read_avatar">) => Promise<import("./generated.js").AvatarInfo>;
 export declare const readCape: (kernel: Kernel, args?: CommandArgs<"read_cape">) => Promise<string | null>;
 export declare const exportSkin: (kernel: Kernel, args: CommandArgs<"export_skin">) => Promise<string>;
+export declare const uploadMicrosoftSkin: (kernel: Kernel, args: CommandArgs<"upload_microsoft_skin">) => Promise<boolean>;
+export declare const resetMicrosoftSkin: (kernel: Kernel, args: CommandArgs<"reset_microsoft_skin">) => Promise<boolean>;
 export declare const setOfflineSkin: (kernel: Kernel, args: CommandArgs<"set_offline_skin">) => Promise<import("./generated.js").AvatarInfo>;
 export declare const startThirdPartyLogin: (kernel: Kernel, args: CommandArgs<"start_third_party_login">) => Promise<import("./generated.js").LoginSessionInfo>;
 export declare const listLoginSources: (kernel: Kernel) => Promise<import("./commands.js").LoginSourceInfo[]>;
@@ -136,6 +138,8 @@ export declare const METHOD_NAMES: {
     readonly add_offline_account: "addOfflineAccount";
     readonly select_account: "selectAccount";
     readonly forget_account: "forgetAccount";
+    readonly upload_microsoft_skin: "uploadMicrosoftSkin";
+    readonly reset_microsoft_skin: "resetMicrosoftSkin";
     readonly set_offline_skin: "setOfflineSkin";
     readonly save_settings: "saveSettings";
     readonly remove_game_root: "removeGameRoot";
@@ -226,6 +230,8 @@ export declare const METHOD_FUNCTIONS: {
     readonly add_offline_account: (kernel: Kernel, args: CommandArgs<"add_offline_account">) => Promise<import("./generated.js").SavedInfo>;
     readonly select_account: (kernel: Kernel, args: CommandArgs<"select_account">) => Promise<import("./generated.js").SavedInfo>;
     readonly forget_account: (kernel: Kernel, args: CommandArgs<"forget_account">) => Promise<import("./generated.js").SavedInfo>;
+    readonly upload_microsoft_skin: (kernel: Kernel, args: CommandArgs<"upload_microsoft_skin">) => Promise<boolean>;
+    readonly reset_microsoft_skin: (kernel: Kernel, args: CommandArgs<"reset_microsoft_skin">) => Promise<boolean>;
     readonly set_offline_skin: (kernel: Kernel, args: CommandArgs<"set_offline_skin">) => Promise<import("./generated.js").AvatarInfo>;
     readonly save_settings: (kernel: Kernel, args: CommandArgs<"save_settings">) => Promise<import("./generated.js").SavedInfo>;
     readonly remove_game_root: (kernel: Kernel, args: CommandArgs<"remove_game_root">) => Promise<import("./generated.js").SavedInfo>;

@@ -1,4 +1,4 @@
-/** The 82 methods advertised by `mcugl.kernel/v1`, in registration order. */
+/** The 84 methods advertised by `mcugl.kernel/v1`, in registration order. */
 export const KERNEL_METHODS = [
     "get_overview",
     "get_settings",
@@ -31,6 +31,8 @@ export const KERNEL_METHODS = [
     "select_account",
     "forget_account",
     "set_offline_skin",
+    "upload_microsoft_skin",
+    "reset_microsoft_skin",
     "save_settings",
     "remove_game_root",
     "scan_java",

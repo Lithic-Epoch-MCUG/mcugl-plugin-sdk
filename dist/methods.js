@@ -11,6 +11,8 @@ export const forgetAccount = (kernel, args) => kernel.call("forget_account", arg
 export const readAvatar = (kernel, args) => kernel.call("read_avatar", args);
 export const readCape = (kernel, args) => kernel.call("read_cape", args);
 export const exportSkin = (kernel, args) => kernel.call("export_skin", args);
+export const uploadMicrosoftSkin = (kernel, args) => kernel.call("upload_microsoft_skin", args);
+export const resetMicrosoftSkin = (kernel, args) => kernel.call("reset_microsoft_skin", args);
 export const setOfflineSkin = (kernel, args) => kernel.call("set_offline_skin", args);
 export const startThirdPartyLogin = (kernel, args) => kernel.call("start_third_party_login", args);
 export const listLoginSources = (kernel) => kernel.call("list_login_sources");
@@ -128,6 +130,8 @@ export const METHOD_NAMES = {
     add_offline_account: "addOfflineAccount",
     select_account: "selectAccount",
     forget_account: "forgetAccount",
+    upload_microsoft_skin: "uploadMicrosoftSkin",
+    reset_microsoft_skin: "resetMicrosoftSkin",
     set_offline_skin: "setOfflineSkin",
     save_settings: "saveSettings",
     remove_game_root: "removeGameRoot",
@@ -218,6 +222,8 @@ export const METHOD_FUNCTIONS = {
     add_offline_account: addOfflineAccount,
     select_account: selectAccount,
     forget_account: forgetAccount,
+    upload_microsoft_skin: uploadMicrosoftSkin,
+    reset_microsoft_skin: resetMicrosoftSkin,
     set_offline_skin: setOfflineSkin,
     save_settings: saveSettings,
     remove_game_root: removeGameRoot,
