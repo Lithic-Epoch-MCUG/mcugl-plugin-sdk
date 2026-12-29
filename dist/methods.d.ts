@@ -101,6 +101,22 @@ export declare const testDataSource: (kernel: Kernel, args: CommandArgs<"test_da
 export declare const getCommunity: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").CommunityData>>;
 export declare const refreshCommunity: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").CommunityData>>;
 export declare const saveRecommendations: (kernel: Kernel, args: CommandArgs<"save_recommendations">) => Promise<import("./generated.js").SavedInfo>;
+export declare const getMcugAccount: (kernel: Kernel, args?: CommandArgs<"get_mcug_account">) => Promise<import("./commands.js").McugAccountStateInfo>;
+export declare const startMcugLogin: (kernel: Kernel) => Promise<import("./commands.js").McugAccountInfo>;
+export declare const exchangeMcugCode: (kernel: Kernel, args: CommandArgs<"exchange_mcug_code">) => Promise<import("./commands.js").McugAccountInfo>;
+export declare const cancelMcugLogin: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
+export declare const logoutMcugAccount: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
+export declare const reportMcugPresence: (kernel: Kernel, args: CommandArgs<"report_mcug_presence">) => Promise<import("./generated.js").SavedInfo>;
+export declare const updateMcugProfile: (kernel: Kernel, args: CommandArgs<"update_mcug_profile">) => Promise<import("./commands.js").McugAccountInfo>;
+export declare const uploadMcugAvatar: (kernel: Kernel, args: CommandArgs<"upload_mcug_avatar">) => Promise<import("./commands.js").McugAccountInfo>;
+export declare const listMcugFriends: (kernel: Kernel) => Promise<import("./commands.js").McugFriendsSnapshotInfo>;
+export declare const searchMcugUsers: (kernel: Kernel, args: CommandArgs<"search_mcug_users">) => Promise<import("./commands.js").McugSearchUserInfo[]>;
+export declare const sendMcugFriendRequest: (kernel: Kernel, args: CommandArgs<"send_mcug_friend_request">) => Promise<import("./generated.js").SavedInfo>;
+export declare const actMcugFriend: (kernel: Kernel, args: CommandArgs<"act_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
+export declare const deleteMcugFriend: (kernel: Kernel, args: CommandArgs<"delete_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
+export declare const submitMcugAnnouncement: (kernel: Kernel, args: CommandArgs<"submit_mcug_announcement">) => Promise<import("./commands.js").McugSubmissionResult>;
+export declare const submitMcugRecommendation: (kernel: Kernel, args: CommandArgs<"submit_mcug_recommendation">) => Promise<import("./commands.js").McugSubmissionResult>;
+export declare const submitMcugQuote: (kernel: Kernel, args: CommandArgs<"submit_mcug_quote">) => Promise<import("./commands.js").McugSubmissionResult>;
 /**
  * Wire command name → method name on `Kernel`.
  *
@@ -192,6 +208,22 @@ export declare const METHOD_NAMES: {
     readonly get_community: "getCommunity";
     readonly refresh_community: "refreshCommunity";
     readonly save_recommendations: "saveRecommendations";
+    readonly get_mcug_account: "getMcugAccount";
+    readonly start_mcug_login: "startMcugLogin";
+    readonly exchange_mcug_code: "exchangeMcugCode";
+    readonly cancel_mcug_login: "cancelMcugLogin";
+    readonly logout_mcug_account: "logoutMcugAccount";
+    readonly report_mcug_presence: "reportMcugPresence";
+    readonly update_mcug_profile: "updateMcugProfile";
+    readonly upload_mcug_avatar: "uploadMcugAvatar";
+    readonly list_mcug_friends: "listMcugFriends";
+    readonly search_mcug_users: "searchMcugUsers";
+    readonly send_mcug_friend_request: "sendMcugFriendRequest";
+    readonly act_mcug_friend: "actMcugFriend";
+    readonly delete_mcug_friend: "deleteMcugFriend";
+    readonly submit_mcug_announcement: "submitMcugAnnouncement";
+    readonly submit_mcug_recommendation: "submitMcugRecommendation";
+    readonly submit_mcug_quote: "submitMcugQuote";
 };
 /**
  * All wrappers keyed by their wire command name.
@@ -284,6 +316,22 @@ export declare const METHOD_FUNCTIONS: {
     readonly get_community: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").CommunityData>>;
     readonly refresh_community: (kernel: Kernel) => Promise<import("./commands.js").Snapshot<import("./generated.js").CommunityData>>;
     readonly save_recommendations: (kernel: Kernel, args: CommandArgs<"save_recommendations">) => Promise<import("./generated.js").SavedInfo>;
+    readonly get_mcug_account: (kernel: Kernel, args?: CommandArgs<"get_mcug_account">) => Promise<import("./commands.js").McugAccountStateInfo>;
+    readonly start_mcug_login: (kernel: Kernel) => Promise<import("./commands.js").McugAccountInfo>;
+    readonly exchange_mcug_code: (kernel: Kernel, args: CommandArgs<"exchange_mcug_code">) => Promise<import("./commands.js").McugAccountInfo>;
+    readonly cancel_mcug_login: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
+    readonly logout_mcug_account: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
+    readonly report_mcug_presence: (kernel: Kernel, args: CommandArgs<"report_mcug_presence">) => Promise<import("./generated.js").SavedInfo>;
+    readonly update_mcug_profile: (kernel: Kernel, args: CommandArgs<"update_mcug_profile">) => Promise<import("./commands.js").McugAccountInfo>;
+    readonly upload_mcug_avatar: (kernel: Kernel, args: CommandArgs<"upload_mcug_avatar">) => Promise<import("./commands.js").McugAccountInfo>;
+    readonly list_mcug_friends: (kernel: Kernel) => Promise<import("./commands.js").McugFriendsSnapshotInfo>;
+    readonly search_mcug_users: (kernel: Kernel, args: CommandArgs<"search_mcug_users">) => Promise<import("./commands.js").McugSearchUserInfo[]>;
+    readonly send_mcug_friend_request: (kernel: Kernel, args: CommandArgs<"send_mcug_friend_request">) => Promise<import("./generated.js").SavedInfo>;
+    readonly act_mcug_friend: (kernel: Kernel, args: CommandArgs<"act_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
+    readonly delete_mcug_friend: (kernel: Kernel, args: CommandArgs<"delete_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
+    readonly submit_mcug_announcement: (kernel: Kernel, args: CommandArgs<"submit_mcug_announcement">) => Promise<import("./commands.js").McugSubmissionResult>;
+    readonly submit_mcug_recommendation: (kernel: Kernel, args: CommandArgs<"submit_mcug_recommendation">) => Promise<import("./commands.js").McugSubmissionResult>;
+    readonly submit_mcug_quote: (kernel: Kernel, args: CommandArgs<"submit_mcug_quote">) => Promise<import("./commands.js").McugSubmissionResult>;
 };
 export type MethodFunction = (typeof METHOD_FUNCTIONS)[(typeof KERNEL_METHODS)[number]];
 export type MethodResult<C extends CommandName> = CommandResult<C>;

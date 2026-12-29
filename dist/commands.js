@@ -1,4 +1,4 @@
-/** The 84 methods advertised by `mcugl.kernel/v1`, in registration order. */
+/** The 100 methods advertised by `mcugl.kernel/v1`, in registration order. */
 export const KERNEL_METHODS = [
     "get_overview",
     "get_settings",
@@ -84,6 +84,22 @@ export const KERNEL_METHODS = [
     "get_community",
     "refresh_community",
     "save_recommendations",
+    "get_mcug_account",
+    "start_mcug_login",
+    "exchange_mcug_code",
+    "cancel_mcug_login",
+    "logout_mcug_account",
+    "report_mcug_presence",
+    "update_mcug_profile",
+    "upload_mcug_avatar",
+    "list_mcug_friends",
+    "search_mcug_users",
+    "send_mcug_friend_request",
+    "act_mcug_friend",
+    "delete_mcug_friend",
+    "submit_mcug_announcement",
+    "submit_mcug_recommendation",
+    "submit_mcug_quote",
 ];
 /** Host management commands, outside the kernel method table. */
 export const HOST_COMMANDS = [

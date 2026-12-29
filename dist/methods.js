@@ -93,6 +93,23 @@ export const testDataSource = (kernel, args) => kernel.call("test_data_source", 
 export const getCommunity = (kernel) => kernel.call("get_community");
 export const refreshCommunity = (kernel) => kernel.call("refresh_community");
 export const saveRecommendations = (kernel, args) => kernel.call("save_recommendations", args);
+// --- MCUG Club Account ------------------------------------------------------
+export const getMcugAccount = (kernel, args) => kernel.call("get_mcug_account", args);
+export const startMcugLogin = (kernel) => kernel.call("start_mcug_login");
+export const exchangeMcugCode = (kernel, args) => kernel.call("exchange_mcug_code", args);
+export const cancelMcugLogin = (kernel) => kernel.call("cancel_mcug_login");
+export const logoutMcugAccount = (kernel) => kernel.call("logout_mcug_account");
+export const reportMcugPresence = (kernel, args) => kernel.call("report_mcug_presence", args);
+export const updateMcugProfile = (kernel, args) => kernel.call("update_mcug_profile", args);
+export const uploadMcugAvatar = (kernel, args) => kernel.call("upload_mcug_avatar", args);
+export const listMcugFriends = (kernel) => kernel.call("list_mcug_friends");
+export const searchMcugUsers = (kernel, args) => kernel.call("search_mcug_users", args);
+export const sendMcugFriendRequest = (kernel, args) => kernel.call("send_mcug_friend_request", args);
+export const actMcugFriend = (kernel, args) => kernel.call("act_mcug_friend", args);
+export const deleteMcugFriend = (kernel, args) => kernel.call("delete_mcug_friend", args);
+export const submitMcugAnnouncement = (kernel, args) => kernel.call("submit_mcug_announcement", args);
+export const submitMcugRecommendation = (kernel, args) => kernel.call("submit_mcug_recommendation", args);
+export const submitMcugQuote = (kernel, args) => kernel.call("submit_mcug_quote", args);
 /**
  * Wire command name → method name on `Kernel`.
  *
@@ -184,6 +201,22 @@ export const METHOD_NAMES = {
     get_community: "getCommunity",
     refresh_community: "refreshCommunity",
     save_recommendations: "saveRecommendations",
+    get_mcug_account: "getMcugAccount",
+    start_mcug_login: "startMcugLogin",
+    exchange_mcug_code: "exchangeMcugCode",
+    cancel_mcug_login: "cancelMcugLogin",
+    logout_mcug_account: "logoutMcugAccount",
+    report_mcug_presence: "reportMcugPresence",
+    update_mcug_profile: "updateMcugProfile",
+    upload_mcug_avatar: "uploadMcugAvatar",
+    list_mcug_friends: "listMcugFriends",
+    search_mcug_users: "searchMcugUsers",
+    send_mcug_friend_request: "sendMcugFriendRequest",
+    act_mcug_friend: "actMcugFriend",
+    delete_mcug_friend: "deleteMcugFriend",
+    submit_mcug_announcement: "submitMcugAnnouncement",
+    submit_mcug_recommendation: "submitMcugRecommendation",
+    submit_mcug_quote: "submitMcugQuote",
 };
 /**
  * All wrappers keyed by their wire command name.
@@ -276,4 +309,20 @@ export const METHOD_FUNCTIONS = {
     get_community: getCommunity,
     refresh_community: refreshCommunity,
     save_recommendations: saveRecommendations,
+    get_mcug_account: getMcugAccount,
+    start_mcug_login: startMcugLogin,
+    exchange_mcug_code: exchangeMcugCode,
+    cancel_mcug_login: cancelMcugLogin,
+    logout_mcug_account: logoutMcugAccount,
+    report_mcug_presence: reportMcugPresence,
+    update_mcug_profile: updateMcugProfile,
+    upload_mcug_avatar: uploadMcugAvatar,
+    list_mcug_friends: listMcugFriends,
+    search_mcug_users: searchMcugUsers,
+    send_mcug_friend_request: sendMcugFriendRequest,
+    act_mcug_friend: actMcugFriend,
+    delete_mcug_friend: deleteMcugFriend,
+    submit_mcug_announcement: submitMcugAnnouncement,
+    submit_mcug_recommendation: submitMcugRecommendation,
+    submit_mcug_quote: submitMcugQuote,
 };
