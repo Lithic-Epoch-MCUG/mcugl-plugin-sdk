@@ -90,6 +90,10 @@ export declare const restoreSave: (kernel: Kernel, args: CommandArgs<"restore_sa
 export declare const readLog: (kernel: Kernel) => Promise<string>;
 export declare const getSystemInfo: (kernel: Kernel) => Promise<import("./generated.js").SystemInfoInfo>;
 export declare const scanJava: (kernel: Kernel, args?: CommandArgs<"scan_java">) => Promise<import("./generated.js").JavaInfo[]>;
+export declare const getJavaVersions: (kernel: Kernel) => Promise<Record<string, string>>;
+export declare const setJavaVersion: (kernel: Kernel, args: CommandArgs<"set_java_version">) => Promise<import("./generated.js").SavedInfo>;
+export declare const detectJavaRuntime: (kernel: Kernel, args: CommandArgs<"detect_java_runtime">) => Promise<import("./generated.js").JavaInfo>;
+export declare const installJavaRuntime: (kernel: Kernel, args: CommandArgs<"install_java_runtime">) => Promise<import("./generated.js").JavaInfo>;
 export declare const verifyKey: (kernel: Kernel, args: CommandArgs<"verify_key">) => Promise<import("./generated.js").KeyResultInfo>;
 export declare const resetWindow: (kernel: Kernel) => Promise<import("./generated.js").SavedInfo>;
 export declare const pickFile: (kernel: Kernel, args?: CommandArgs<"pick_file">) => Promise<string | null>;
@@ -115,6 +119,7 @@ export declare const sendMcugFriendRequest: (kernel: Kernel, args: CommandArgs<"
 export declare const actMcugFriend: (kernel: Kernel, args: CommandArgs<"act_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
 export declare const deleteMcugFriend: (kernel: Kernel, args: CommandArgs<"delete_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
 export declare const submitMcugAnnouncement: (kernel: Kernel, args: CommandArgs<"submit_mcug_announcement">) => Promise<import("./commands.js").McugSubmissionResult>;
+export declare const submitMcugServer: (kernel: Kernel, args: CommandArgs<"submit_mcug_server">) => Promise<import("./commands.js").McugSubmissionResult>;
 export declare const submitMcugRecommendation: (kernel: Kernel, args: CommandArgs<"submit_mcug_recommendation">) => Promise<import("./commands.js").McugSubmissionResult>;
 export declare const submitMcugQuote: (kernel: Kernel, args: CommandArgs<"submit_mcug_quote">) => Promise<import("./commands.js").McugSubmissionResult>;
 /**
@@ -160,6 +165,10 @@ export declare const METHOD_NAMES: {
     readonly save_settings: "saveSettings";
     readonly remove_game_root: "removeGameRoot";
     readonly scan_java: "scanJava";
+    readonly get_java_versions: "getJavaVersions";
+    readonly set_java_version: "setJavaVersion";
+    readonly detect_java_runtime: "detectJavaRuntime";
+    readonly install_java_runtime: "installJavaRuntime";
     readonly save_custom_sources: "saveCustomSources";
     readonly use_data_sources: "useDataSources";
     readonly test_data_source: "testDataSource";
@@ -222,6 +231,7 @@ export declare const METHOD_NAMES: {
     readonly act_mcug_friend: "actMcugFriend";
     readonly delete_mcug_friend: "deleteMcugFriend";
     readonly submit_mcug_announcement: "submitMcugAnnouncement";
+    readonly submit_mcug_server: "submitMcugServer";
     readonly submit_mcug_recommendation: "submitMcugRecommendation";
     readonly submit_mcug_quote: "submitMcugQuote";
 };
@@ -268,6 +278,10 @@ export declare const METHOD_FUNCTIONS: {
     readonly save_settings: (kernel: Kernel, args: CommandArgs<"save_settings">) => Promise<import("./generated.js").SavedInfo>;
     readonly remove_game_root: (kernel: Kernel, args: CommandArgs<"remove_game_root">) => Promise<import("./generated.js").SavedInfo>;
     readonly scan_java: (kernel: Kernel, args?: CommandArgs<"scan_java">) => Promise<import("./generated.js").JavaInfo[]>;
+    readonly get_java_versions: (kernel: Kernel) => Promise<Record<string, string>>;
+    readonly set_java_version: (kernel: Kernel, args: CommandArgs<"set_java_version">) => Promise<import("./generated.js").SavedInfo>;
+    readonly detect_java_runtime: (kernel: Kernel, args: CommandArgs<"detect_java_runtime">) => Promise<import("./generated.js").JavaInfo>;
+    readonly install_java_runtime: (kernel: Kernel, args: CommandArgs<"install_java_runtime">) => Promise<import("./generated.js").JavaInfo>;
     readonly save_custom_sources: (kernel: Kernel, args: CommandArgs<"save_custom_sources">) => Promise<import("./generated.js").SavedInfo>;
     readonly use_data_sources: (kernel: Kernel, args: CommandArgs<"use_data_sources">) => Promise<import("./generated.js").SavedInfo>;
     readonly test_data_source: (kernel: Kernel, args: CommandArgs<"test_data_source">) => Promise<import("./generated.js").TestResultInfo>;
@@ -330,6 +344,7 @@ export declare const METHOD_FUNCTIONS: {
     readonly act_mcug_friend: (kernel: Kernel, args: CommandArgs<"act_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
     readonly delete_mcug_friend: (kernel: Kernel, args: CommandArgs<"delete_mcug_friend">) => Promise<import("./generated.js").SavedInfo>;
     readonly submit_mcug_announcement: (kernel: Kernel, args: CommandArgs<"submit_mcug_announcement">) => Promise<import("./commands.js").McugSubmissionResult>;
+    readonly submit_mcug_server: (kernel: Kernel, args: CommandArgs<"submit_mcug_server">) => Promise<import("./commands.js").McugSubmissionResult>;
     readonly submit_mcug_recommendation: (kernel: Kernel, args: CommandArgs<"submit_mcug_recommendation">) => Promise<import("./commands.js").McugSubmissionResult>;
     readonly submit_mcug_quote: (kernel: Kernel, args: CommandArgs<"submit_mcug_quote">) => Promise<import("./commands.js").McugSubmissionResult>;
 };

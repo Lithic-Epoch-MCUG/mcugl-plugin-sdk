@@ -80,6 +80,10 @@ export const restoreSave = (kernel, args) => kernel.call("restore_save", args);
 export const readLog = (kernel) => kernel.call("read_log");
 export const getSystemInfo = (kernel) => kernel.call("get_system_info");
 export const scanJava = (kernel, args) => kernel.call("scan_java", args);
+export const getJavaVersions = (kernel) => kernel.call("get_java_versions");
+export const setJavaVersion = (kernel, args) => kernel.call("set_java_version", args);
+export const detectJavaRuntime = (kernel, args) => kernel.call("detect_java_runtime", args);
+export const installJavaRuntime = (kernel, args) => kernel.call("install_java_runtime", args);
 export const verifyKey = (kernel, args) => kernel.call("verify_key", args);
 export const resetWindow = (kernel) => kernel.call("reset_window");
 export const pickFile = (kernel, args) => kernel.call("pick_file", args);
@@ -108,6 +112,7 @@ export const sendMcugFriendRequest = (kernel, args) => kernel.call("send_mcug_fr
 export const actMcugFriend = (kernel, args) => kernel.call("act_mcug_friend", args);
 export const deleteMcugFriend = (kernel, args) => kernel.call("delete_mcug_friend", args);
 export const submitMcugAnnouncement = (kernel, args) => kernel.call("submit_mcug_announcement", args);
+export const submitMcugServer = (kernel, args) => kernel.call("submit_mcug_server", args);
 export const submitMcugRecommendation = (kernel, args) => kernel.call("submit_mcug_recommendation", args);
 export const submitMcugQuote = (kernel, args) => kernel.call("submit_mcug_quote", args);
 /**
@@ -153,6 +158,10 @@ export const METHOD_NAMES = {
     save_settings: "saveSettings",
     remove_game_root: "removeGameRoot",
     scan_java: "scanJava",
+    get_java_versions: "getJavaVersions",
+    set_java_version: "setJavaVersion",
+    detect_java_runtime: "detectJavaRuntime",
+    install_java_runtime: "installJavaRuntime",
     save_custom_sources: "saveCustomSources",
     use_data_sources: "useDataSources",
     test_data_source: "testDataSource",
@@ -215,6 +224,7 @@ export const METHOD_NAMES = {
     act_mcug_friend: "actMcugFriend",
     delete_mcug_friend: "deleteMcugFriend",
     submit_mcug_announcement: "submitMcugAnnouncement",
+    submit_mcug_server: "submitMcugServer",
     submit_mcug_recommendation: "submitMcugRecommendation",
     submit_mcug_quote: "submitMcugQuote",
 };
@@ -261,6 +271,10 @@ export const METHOD_FUNCTIONS = {
     save_settings: saveSettings,
     remove_game_root: removeGameRoot,
     scan_java: scanJava,
+    get_java_versions: getJavaVersions,
+    set_java_version: setJavaVersion,
+    detect_java_runtime: detectJavaRuntime,
+    install_java_runtime: installJavaRuntime,
     save_custom_sources: saveCustomSources,
     use_data_sources: useDataSources,
     test_data_source: testDataSource,
@@ -323,6 +337,7 @@ export const METHOD_FUNCTIONS = {
     act_mcug_friend: actMcugFriend,
     delete_mcug_friend: deleteMcugFriend,
     submit_mcug_announcement: submitMcugAnnouncement,
+    submit_mcug_server: submitMcugServer,
     submit_mcug_recommendation: submitMcugRecommendation,
     submit_mcug_quote: submitMcugQuote,
 };

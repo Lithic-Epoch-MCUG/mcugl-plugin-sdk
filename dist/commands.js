@@ -1,4 +1,4 @@
-/** The 100 methods advertised by `mcugl.kernel/v1`, in registration order. */
+/** The 105 methods advertised by `mcugl.kernel/v1`, in registration order. */
 export const KERNEL_METHODS = [
     "get_overview",
     "get_settings",
@@ -36,6 +36,10 @@ export const KERNEL_METHODS = [
     "save_settings",
     "remove_game_root",
     "scan_java",
+    "get_java_versions",
+    "set_java_version",
+    "detect_java_runtime",
+    "install_java_runtime",
     "save_custom_sources",
     "use_data_sources",
     "test_data_source",
@@ -98,6 +102,7 @@ export const KERNEL_METHODS = [
     "act_mcug_friend",
     "delete_mcug_friend",
     "submit_mcug_announcement",
+    "submit_mcug_server",
     "submit_mcug_recommendation",
     "submit_mcug_quote",
 ];

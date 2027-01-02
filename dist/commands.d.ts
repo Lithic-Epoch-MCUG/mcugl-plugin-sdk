@@ -194,6 +194,17 @@ export interface CommandArgsMap {
     scan_java: {
         refresh?: boolean;
     };
+    get_java_versions: undefined;
+    set_java_version: {
+        major: number;
+        path: string;
+    };
+    detect_java_runtime: {
+        path: string;
+    };
+    install_java_runtime: {
+        major: number;
+    };
     save_custom_sources: {
         sources: DataSourceSet;
         expectedRevision: number;
@@ -423,6 +434,9 @@ export interface CommandArgsMap {
     submit_mcug_announcement: {
         request: SubmitMcugAnnouncementRequest;
     };
+    submit_mcug_server: {
+        request: SubmitMcugServerRequest;
+    };
     submit_mcug_recommendation: {
         request: SubmitMcugRecommendationRequest;
     };
@@ -506,6 +520,10 @@ export interface CommandResultMap {
     save_settings: SavedInfo;
     remove_game_root: SavedInfo;
     scan_java: JavaInfo[];
+    get_java_versions: Record<string, string>;
+    set_java_version: SavedInfo;
+    detect_java_runtime: JavaInfo;
+    install_java_runtime: JavaInfo;
     save_custom_sources: SavedInfo;
     use_data_sources: SavedInfo;
     test_data_source: TestResultInfo;
@@ -568,6 +586,7 @@ export interface CommandResultMap {
     act_mcug_friend: SavedInfo;
     delete_mcug_friend: SavedInfo;
     submit_mcug_announcement: McugSubmissionResult;
+    submit_mcug_server: McugSubmissionResult;
     submit_mcug_recommendation: McugSubmissionResult;
     submit_mcug_quote: McugSubmissionResult;
     kernel_manifest: KernelManifest;
@@ -655,10 +674,26 @@ export interface SubmitMcugAnnouncementRequest {
     servers?: string[];
     imageUrl?: string;
     expiresAt?: string;
+    featured?: boolean;
+    publishNow?: boolean;
+}
+export interface SubmitMcugServerRequest {
+    name: string;
+    version: string;
+    summary: string;
+    address?: string;
+    authentication?: string;
+    loader?: string;
+    clientInfo?: string;
+    downloadUrl?: string;
+    audience?: string;
+    note?: string;
+    wikiSlug?: string;
+    runStatus?: string;
     publishNow?: boolean;
 }
 export interface SubmitMcugRecommendationRequest {
-    type: "server" | "material" | "shader";
+    type: string;
     name: string;
     author?: string;
     description?: string;
@@ -669,7 +704,7 @@ export interface SubmitMcugRecommendationRequest {
     publishNow?: boolean;
 }
 export interface SubmitMcugQuoteRequest {
-    type: "text" | "image";
+    type: string;
     text: string;
     author?: string;
     source?: string;
@@ -679,8 +714,8 @@ export interface SubmitMcugQuoteRequest {
 export type CommandName = keyof CommandArgsMap;
 export type CommandArgs<C extends CommandName> = CommandArgsMap[C];
 export type CommandResult<C extends CommandName> = CommandResultMap[C];
-/** The 100 methods advertised by `mcugl.kernel/v1`, in registration order. */
-export declare const KERNEL_METHODS: readonly ["get_overview", "get_settings", "list_accounts", "list_instances", "list_all_instances", "list_instance_mods", "analyze_instance_dependencies", "list_servers", "list_bookmarks", "select_instance", "launch_game", "launch_to_server", "save_server", "delete_server", "ping_server", "read_avatar", "read_cape", "export_skin", "start_login", "start_third_party_login", "list_login_sources", "add_login_source", "update_login_source", "remove_login_source", "get_login_session", "select_login_profile", "cancel_login", "add_offline_account", "select_account", "forget_account", "set_offline_skin", "upload_microsoft_skin", "reset_microsoft_skin", "save_settings", "remove_game_root", "scan_java", "save_custom_sources", "use_data_sources", "test_data_source", "reset_window", "open_folder", "read_log", "get_system_info", "verify_key", "pick_file", "pick_folder", "pick_save", "list_instance_saves", "list_save_backups", "backup_saves", "restore_save", "list_tasks", "task_action", "list_game_sessions", "stop_game", "search_content", "get_content_detail", "list_content_versions", "queue_content_version", "toggle_bookmark", "list_vanilla_versions", "list_vanilla_themes", "install_vanilla", "list_loaders", "install_loader", "preview_pack", "confirm_pack", "preview_uninstall", "apply_uninstall", "clone_instance", "export_instance", "import_instance", "migrate_instance", "clean_game_directory", "check_updates", "preview_updates", "apply_updates", "toggle_mod", "delete_mod", "read_launch_options", "save_launch_options", "get_community", "refresh_community", "save_recommendations", "get_mcug_account", "start_mcug_login", "exchange_mcug_code", "cancel_mcug_login", "logout_mcug_account", "report_mcug_presence", "update_mcug_profile", "upload_mcug_avatar", "list_mcug_friends", "search_mcug_users", "send_mcug_friend_request", "act_mcug_friend", "delete_mcug_friend", "submit_mcug_announcement", "submit_mcug_recommendation", "submit_mcug_quote"];
+/** The 105 methods advertised by `mcugl.kernel/v1`, in registration order. */
+export declare const KERNEL_METHODS: readonly ["get_overview", "get_settings", "list_accounts", "list_instances", "list_all_instances", "list_instance_mods", "analyze_instance_dependencies", "list_servers", "list_bookmarks", "select_instance", "launch_game", "launch_to_server", "save_server", "delete_server", "ping_server", "read_avatar", "read_cape", "export_skin", "start_login", "start_third_party_login", "list_login_sources", "add_login_source", "update_login_source", "remove_login_source", "get_login_session", "select_login_profile", "cancel_login", "add_offline_account", "select_account", "forget_account", "set_offline_skin", "upload_microsoft_skin", "reset_microsoft_skin", "save_settings", "remove_game_root", "scan_java", "get_java_versions", "set_java_version", "detect_java_runtime", "install_java_runtime", "save_custom_sources", "use_data_sources", "test_data_source", "reset_window", "open_folder", "read_log", "get_system_info", "verify_key", "pick_file", "pick_folder", "pick_save", "list_instance_saves", "list_save_backups", "backup_saves", "restore_save", "list_tasks", "task_action", "list_game_sessions", "stop_game", "search_content", "get_content_detail", "list_content_versions", "queue_content_version", "toggle_bookmark", "list_vanilla_versions", "list_vanilla_themes", "install_vanilla", "list_loaders", "install_loader", "preview_pack", "confirm_pack", "preview_uninstall", "apply_uninstall", "clone_instance", "export_instance", "import_instance", "migrate_instance", "clean_game_directory", "check_updates", "preview_updates", "apply_updates", "toggle_mod", "delete_mod", "read_launch_options", "save_launch_options", "get_community", "refresh_community", "save_recommendations", "get_mcug_account", "start_mcug_login", "exchange_mcug_code", "cancel_mcug_login", "logout_mcug_account", "report_mcug_presence", "update_mcug_profile", "upload_mcug_avatar", "list_mcug_friends", "search_mcug_users", "send_mcug_friend_request", "act_mcug_friend", "delete_mcug_friend", "submit_mcug_announcement", "submit_mcug_server", "submit_mcug_recommendation", "submit_mcug_quote"];
 /** Host management commands, outside the kernel method table. */
 export declare const HOST_COMMANDS: readonly ["kernel_manifest", "list_frontends", "install_frontend", "use_frontend", "remove_frontend", "reload_frontend", "read_frontend_icon", "list_plugins", "read_plugin_icon", "install_plugin", "set_plugin_enabled", "remove_plugin", "get_active_plugin_contributions"];
 export declare const ALL_COMMANDS: readonly CommandName[];
